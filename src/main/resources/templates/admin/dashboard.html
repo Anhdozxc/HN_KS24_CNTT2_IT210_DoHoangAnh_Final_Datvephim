@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Dashboard - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Nhúng navbar từ fragment -->
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container">
+    <h1 style="margin-bottom:24px;">Trang quản trị</h1>
+
+    <!-- Khối thống kê -->
+    <div class="stats-grid">
+        <div class="stat-card panel-card">
+            <div class="stat-value" style="color:#4fa3d1;" th:text="${totalMovies}">0</div>
+            <div class="stat-label">Tổng số phim</div>
+        </div>
+        <div class="stat-card panel-card">
+            <div class="stat-value" style="color:#33cc33;" th:text="${totalUsers}">0</div>
+            <div class="stat-label">Người dùng</div>
+        </div>
+        <div class="stat-card panel-card">
+            <div class="stat-value" style="color:#ff6b6b;" th:text="${totalBookings}">0</div>
+            <div class="stat-label">Tổng đơn đặt vé</div>
+        </div>
+        <div class="stat-card panel-card">
+            <div class="stat-value" style="color:#8a2be2; font-size:1.4rem;"
+                 th:text="${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 0, 'POINT') + ' VND'}">0 VND
+            </div>
+            <div class="stat-label">Doanh thu đã xác nhận</div>
+        </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:24px;">
+        <h2 style="margin-bottom:16px;">Top 5 phim doanh thu cao nhất</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Phim</th>
+                <th>Số đơn xác nhận</th>
+                <th>Doanh thu</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="movie : ${topMovies}">
+                <td th:text="${movie.movieTitle}"></td>
+                <td th:text="${movie.confirmedBookings}"></td>
+                <td th:text="${#numbers.formatDecimal(movie.revenue, 0, 'COMMA', 0, 'POINT') + ' VND'}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(topMovies)}">
+                <td colspan="3" style="text-align:center;color:#999;">Chưa có dữ liệu doanh thu.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/admin/movies" class="btn btn-primary">Quản lý phim</a>
+        <a href="/admin/showtimes" class="btn btn-secondary">Quản lý suất chiếu</a>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
